@@ -6,7 +6,8 @@
 * AWX will be used as a single point of management for all operations (and can be used as a repository for platform state for Cluster-as-a-Service platforms)
 * A single instance of AWX is assumed, and will not be directly connected to tenant networks.  All Ansible-driven interaction will be via bastion/jump hosts with external IPs associated.
 
-## Slurm / OpenHPC Platforms
+## Slurm Platforms
+* Slurm deployment will use distribution packages from OpenHPC (which is CentOS based).
 
 ## Kubernetes Platforms
 

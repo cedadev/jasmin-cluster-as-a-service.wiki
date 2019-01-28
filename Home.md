@@ -1,5 +1,16 @@
 # JASMIN Cluster-as-a-Service
 
+## High-level architecture
+
+![caas high-level architecture](https://user-images.githubusercontent.com/13452123/51839334-ddd1d800-2300-11e9-94cd-5c2123024bbd.png)
+
+The JASMIN Cloud Portal API provides a simplified interface to the underlying OpenStack cloud that takes advantage of the assumptions we make about how a project is set up. Similarly, it will provide a "clusters" interface that can be consumed by downstream tools.
+
+Rather than driving Ansible directly from the Cloud Portal API, AWX (or Ansible Tower) is used as a job manager. This has several advantages:
+
+  * Provides an admin interface onto all deployed clusters.
+  * Saves having to reimplement "job manager functionality" e.g. job queues, long-running process management, scheduled jobs.
+
 ## Core Assumptions
 * All work must assume OpenStack Mitaka release on VMWare-Integrated OpenStack
 * All deployments will be based on CentOS base images
@@ -18,3 +29,9 @@
 ## Project Storage Platforms
 * Initial and baseline deployments will be served using NFS from a Cinder-backed block device.
 * GlusterFS is a consideration for scaled-out deployments (the NERC Data Lab used GlusterFS for backing Kubernetes volumes).
+
+## Example sequence diagram
+
+This sequence diagram shows a cluster creation:
+
+![caas create cluster sequence](https://user-images.githubusercontent.com/13452123/51839564-76685800-2301-11e9-886a-001a2b8ad61d.png)

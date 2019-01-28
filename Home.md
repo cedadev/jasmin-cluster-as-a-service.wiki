@@ -4,6 +4,7 @@
 * All work must assume OpenStack Mitaka release on VMWare-Integrated OpenStack
 * All deployments will be based on CentOS base images
 * AWX will be used as a single point of management for all operations (and can be used as a repository for platform state for Cluster-as-a-Service platforms)
+* A single instance of AWX is assumed, and will not be directly connected to tenant networks.  All Ansible-driven interaction will be via bastion/jump hosts with external IPs associated.
 
 ## Slurm / OpenHPC Platforms
 
@@ -11,3 +12,4 @@
 
 ## Project Storage Platforms
 * Initial and baseline deployments will be served using NFS from a Cinder-backed block device.
+* GlusterFS is a consideration for scaled-out deployments (the NERC Data Lab used GlusterFS for backing Kubernetes volumes).

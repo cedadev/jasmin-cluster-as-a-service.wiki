@@ -38,3 +38,7 @@ Rather than driving Ansible directly from the Cloud Portal API, AWX (or Ansible 
 This sequence diagram shows a cluster creation:
 
 <p align="center"><img height="600" src="https://user-images.githubusercontent.com/13452123/51839564-76685800-2301-11e9-886a-001a2b8ad61d.png" /></p>
+
+## Module Documentation
+* [README for the JASMIN Cluster-Infra Heat module](https://github.com/cedadev/jasmin-cluster-infra-ansible/blob/master/README.md)
+* [[Guide to the JASMIN-Appliances playbooks|JasminAppliances]]

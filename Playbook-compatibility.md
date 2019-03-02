@@ -1,0 +1,3 @@
+This page describes the requirements that an Ansible playbook must meet to be compatible as a cluster type within the JASMIN Cluster-as-a-Service.
+
+In order to provide a simple, unified interface for deploying, patching, upgrading and resizing clusters to the user, playbooks must meet some criteria around the variables that they accept and the expected behaviour of the playbook with respect to those variables.

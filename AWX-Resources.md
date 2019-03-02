@@ -1,0 +1,1 @@
+This page describes the (proposed) usage of AWX resources for the JASMIN Cluster-as-a-Service.

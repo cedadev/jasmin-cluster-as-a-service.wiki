@@ -15,10 +15,23 @@ All playbooks must accept the following variables:
 | `cluster_version` | The version of the clustering software to install. |
 | `cluster_upgrade_system_packages` | Boolean (or any value convertible using the `bool` filter in Ansible) indicating whether system packages should be upgraded (i.e. the equivalent of `yum update -y`). Should default to false (or `no`) if not given. |
 
-The playbook
+With the exception of `cluster_version`, these variables are not directly exposed to the user - instead they are set by the JASMIN Cloud Portal to the correct values.
 
-## Expected behaviour of `cluster_version` and `cluster_upgrade_system_packages`
+Any additional variables that the playbook requires can be exposed to the user via metadata (discussed later).
 
-The JASMIN Cloud Portal can trigger four types of jobs:
+## Expected behaviour
 
-  1. 
+In particular, the JASMIN Cloud Portal has some expectations around the interaction of `cluster_version` and `cluster_upgrade_system_packages`.
+
+The JASMIN Cloud Portal can trigger five types of jobs for a cluster:
+
+  1. *Create*  
+The initial creation of a cluster. System packages should be patched.
+  1. *Patch*
+Patch system packages, but make no other changes. This is a potentially disruptive operation, but ideally would be performed as a rolling update to minimise downtime.
+  1. *Upgrade*
+Upgrade the clustering software. Since this is already a disruptive operation, system packages should also be patched. Ideally would be performed as a rolling update to minimise downtime.
+  1. *Configuration change*
+Any other configuration change, e.g. adding a worker node. This should be non-disruptive.
+  1. *Delete*
+Deletes the cluster.

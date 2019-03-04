@@ -56,3 +56,9 @@ This operation should be as non-disruptive as possible.
 ### Delete
 
 If `cluster_state=absent`, delete the cluster.
+
+### Decision tree
+
+The following shows the decisions that a playbook should make r.e. `cluster_version` and `cluster_upgrade_system_packages`.
+
+![](https://user-images.githubusercontent.com/13452123/53740835-01061f00-3e8d-11e9-9b3c-b9e42588009e.png)

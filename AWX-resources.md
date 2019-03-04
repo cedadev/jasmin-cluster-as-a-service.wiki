@@ -4,7 +4,7 @@ This page describes the (proposed) use of AWX resources for the JASMIN Cluster-a
 
 There will be a single Project for the `jasmin-appliances` Github repo. There will be a single Job Template for each cluster type referring to this Project. Each Job Template should be capable of creating, patching, upgrading, re-configuring and deleting clusters of that type depending on the variables given to it.
 
-There will be an Inventory per cluster. The Inventory will contain a dummy variable `cluster_type` that is used to infer the cluster type for the Inventory. The Inventory will also contain all the variables needed to define a cluster. The only variable that will be set on a per-Job basis (using extra vars) is `cluster_update_system_packages` (see [Playbook compatibility](../Playbook-compatibility)).
+There will be an Inventory per cluster. The Inventory will contain a dummy variable `cluster_type` that is used to infer the cluster type for the Inventory. The Inventory will also contain all the variables needed to define a cluster. The only variable that will be set on a per-Job basis (using extra vars) is `cluster_upgrade_system_packages` (see [Playbook compatibility](../Playbook-compatibility)).
 
 ## Authentication and authorisation
 

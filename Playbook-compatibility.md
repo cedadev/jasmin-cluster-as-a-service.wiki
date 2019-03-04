@@ -12,12 +12,17 @@ All playbooks must accept the following variables:
 | `cluster_state` | Can be one of `present` or `absent`, defaulting to `present` if not given. Determines whether the cluster should be created/updated (`present`) or deleted (`absent`). |
 | `cluster_network` | The id or name of the network to which nodes should be attached. |
 | `cluster_keypair` | The name of the keypair to inject into nodes. |
-| `cluster_version` | The version of the clustering software to install. This could be a specific version or, if the versioning is well-behaved, a defined range. For example, if the software follows SemVer, this could be a minor version. |
-| `cluster_upgrade_system_packages` | Boolean (or any value convertible using the `bool` filter in Ansible) indicating whether system packages should be upgraded (i.e. the equivalent of `yum update -y`). Should default to `false` if not given. |
 
-With the exception of `cluster_version`, these variables are not directly exposed to the user - instead they are set by the JASMIN Cloud Portal to the correct values.
+These variables are not directly exposed to the user - instead they are set by the JASMIN Cloud Portal to the correct values.
 
-The playbook may require any number of additional variables. Values for these variables can be collected from the user (see metadata).
+There are also two variables that determine when software should be updated:
+
+| Name | Description |
+| --- | --- |
+| `cluster_upgrade_system_packages` | **Required**<br><br>Boolean (or any value convertible using the `bool` filter in Ansible) indicating whether system packages should be upgraded (i.e. the equivalent of `yum update -y`). Should default to `false` if not given. |
+| `cluster_version` | **Optional**<br><br>The version of the clustering software to install. This could be a single specific version or, if the versioning is well-behaved, a defined range. For example, if the software follows SemVer, this could be a minor version (see later for examples).<br><br>This variable is intended to be used for playbooks where upgrading the version of the clustering software may result in significant changes, e.g. to the provided APIs (as is the case with Kubernetes).<br><br>If not supported or required for the cluster type, the clustering software should be upgraded when `cluster_upgrade_system_packages=true`. |
+
+The playbook may also accept any number of additional variables. Values for these variables can be collected from the user (see metadata).
 
 ## Expected behaviour
 
@@ -59,7 +64,7 @@ If `cluster_state=absent`, delete the cluster.
 
 ## Decision tree
 
-The following shows the decisions that a playbook should make r.e. `cluster_version` and `cluster_upgrade_system_packages`.
+The following shows the decisions that a playbook should make with respect to `cluster_version` and `cluster_upgrade_system_packages`.
 
 ![](https://user-images.githubusercontent.com/13452123/53740835-01061f00-3e8d-11e9-9b3c-b9e42588009e.png)
 

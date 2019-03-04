@@ -25,13 +25,13 @@ In particular, the JASMIN Cloud Portal has some expectations around the interact
 
 The JASMIN Cloud Portal can trigger five types of jobs for a cluster:
 
-  1. *Create*  
-The initial creation of a cluster. System packages should be patched.
-  1. *Patch*
+  1. **Create**  
+Create a new cluster. System packages should be patched.
+  1. **Patch**  
 Patch system packages, but make no other changes. This is a potentially disruptive operation, but ideally would be performed as a rolling update to minimise downtime.
-  1. *Upgrade*
+  1. **Upgrade**  
 Upgrade the clustering software. Since this is already a disruptive operation, system packages should also be patched. Ideally would be performed as a rolling update to minimise downtime.
-  1. *Configuration change*
+  1. **Configuration change**  
 Any other configuration change, e.g. adding a worker node. This should be non-disruptive.
-  1. *Delete*
-Deletes the cluster.
+  1. **Delete**  
+Delete the cluster.

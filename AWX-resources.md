@@ -36,6 +36,7 @@ Cons:
 Pros:
 
   * Can maintain a single set of Projects and Templates for all Teams. Execute access can be granted on a per-Team basis.
+  * Could use the same AWX instance for other things if desired (probably not desirable anyway...).
 
 Cons:
 

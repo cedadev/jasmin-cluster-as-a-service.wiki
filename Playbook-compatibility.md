@@ -26,7 +26,7 @@ There are also two variables that determine when software should be updated:
 | `cluster_upgrade_system_packages` | **Required**<br><br>Boolean (or any value convertible using the `bool` filter in Ansible) indicating whether system packages should be upgraded (i.e. the equivalent of `yum update -y`). Should default to `false` if not given. |
 | `cluster_version` | **Optional**<br><br>The version of the clustering software to install. This could be a single specific version or, if the versioning is well-behaved, a defined range. For example, if the software follows SemVer, this could be a minor version (see later for examples).<br><br>This variable is intended to be used for playbooks where upgrading the version of the clustering software may result in significant changes, e.g. to the provided APIs (as is the case with Kubernetes).<br><br>If not supported or required for the cluster type, the clustering software should be upgraded when `cluster_upgrade_system_packages=true`. |
 
-The playbook may also accept any number of additional variables. Values for these variables can be collected from the user (see metadata).
+The playbook may also accept any number of additional variables. In particular, the flavor and number of nodes for each type of node in the cluster fall into this category. Values for these variables can be collected from the user (see metadata).
 
 ## Expected behaviour
 
@@ -54,9 +54,11 @@ Where applicable, the clustering software should be upgraded to the latest versi
 
 This is a potentially disruptive operation, but ideally would be performed as a rolling update to minimise downtime.
 
-### Configuration change
+### Configuration change (including number of nodes)
 
 If the given `cluster_version` matches the installed version and `cluster_upgrade_system_packages=false`, don't upgrade any software packages.
+
+This type of job is meant for applying changes to the additional cluster-type-specific variables that are presented to the user, for example the number of nodes in the cluster.
 
 If adding a new node, use the same software version that is on the other nodes. For example, if the master or head node has version `1.12.1` installed, the new node should have `1.12.1` even if `1.12.2` is available.
 

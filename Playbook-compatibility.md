@@ -60,7 +60,7 @@ If the given `cluster_version` matches the installed version and `cluster_upgrad
 
 This type of job is meant for applying changes to the additional cluster-type-specific variables that are presented to the user, for example the number of nodes in the cluster.
 
-If adding a new node, use the same software version that is on the other nodes. For example, if the master or head node has version `1.12.1` installed, the new node should have `1.12.1` even if `1.12.2` is available.
+If adding a new node, use the same software version that is on the other nodes. For example, if `cluster_version=1.12` and the master/head node has version `1.12.1` installed, the new node should have `1.12.1` even if `1.12.2` is available.
 
 This operation should be as non-disruptive as possible.
 

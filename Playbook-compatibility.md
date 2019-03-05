@@ -34,7 +34,7 @@ The JASMIN Cloud Portal will trigger the playbook in one of five ways:
 
 ### Create
   
-If no cluster with name `cluster_name` exists when the playbook is run, create the cluster with the given `cluster_version`. Behave as if `cluster_upgrade_system_packages=true`.
+If no cluster with name `cluster_name` exists when the playbook is run, create the cluster with the given `cluster_version`. Behave as if `cluster_upgrade_system_packages=true`, i.e. all nodes should have the latest patches to system packages applied.
 
 ### Upgrade
 
@@ -60,7 +60,7 @@ If the given `cluster_version` matches the installed version and `cluster_upgrad
 
 This type of job is meant for applying changes to the additional cluster-type-specific variables that are presented to the user, for example the number of nodes in the cluster.
 
-If adding a new node, use the same software version that is on the other nodes. For example, if `cluster_version=1.12` and the master/head node has version `1.12.1` installed, the new node should have `1.12.1` even if `1.12.2` is available.
+If adding a new node, use the same software version that is on the other nodes. For example, if `cluster_version=1.12` and the master/head node has version `1.12.1` installed, the new node should have `1.12.1` even if `1.12.2` is available. New nodes should have the latest system packages applied, as if `cluster_upgrade_system_packages=true`. This may result in some drift in package versions from the other nodes, but this should be corrected by the next patch operation.
 
 This operation should be as non-disruptive as possible.
 

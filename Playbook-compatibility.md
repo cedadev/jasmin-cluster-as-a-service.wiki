@@ -2,6 +2,10 @@ This page describes the requirements that an Ansible playbook must meet to be co
 
 In order to provide a simple, unified interface for deploying, patching, upgrading and configuring clusters to the user, playbooks must conform to an "interface" for some of the variables they accept and the expected behaviour of the playbook with respect to those variables.
 
+## Base image for cluster nodes
+
+In order to be sure that a cluster can scale up and down without unexpectedly rebuilding all the nodes, it is important that the base image for the cluster is fixed for the lifetime of the cluster. It is anticipated that the `jasmin-cluster-infra` role will support this automatically by creating a snapshot at cluster creation that can be used for future cluster nodes.
+
 ## Expected variables
 
 All playbooks must accept the following variables:
@@ -13,7 +17,7 @@ All playbooks must accept the following variables:
 | `cluster_network` | The id or name of the network to which nodes should be attached. |
 | `cluster_keypair` | The name of the keypair to inject into nodes. |
 
-These variables are not directly exposed to the user - instead they are set by the JASMIN Cloud Portal to the correct values.
+These variables are not directly exposed to the user - instead they are set by the JASMIN Cloud Portal to the correct values. Any playbook that creates its infrastructure using the `jasmin-cluster-infra` role will automatically support these variables.
 
 There are also two variables that determine when software should be updated:
 

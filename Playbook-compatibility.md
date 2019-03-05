@@ -6,6 +6,16 @@ In order to provide a simple, unified interface for deploying, patching, upgradi
 
 In order to be sure that a cluster can scale up and down without unexpectedly rebuilding all the nodes, it is important that the base image for the cluster is fixed for the lifetime of the cluster. It is anticipated that the `jasmin-cluster-infra` role will support this automatically by creating a snapshot at cluster creation that can be used for future cluster nodes.
 
+## Gateway hosts
+
+Because nodes are being deployed on a private tenant network but configured from outside the tenancy, there must be some kind of gateway host through which communication can pass.
+
+Unless completely necessary, clusters should not permanently consume an external IP (these are a scarce resource in JASMIN). For example, a SLURM cluster does not need a permanent external IP but it makes very little sense to have a Pangeo cluster without an external IP.
+
+For clusters that have a permanent external IP, that host should be used as the gateway host. Information about the IP to use should be collected from the user (see metadata).
+
+For clusters that do **not** have a permanent external IP, an ephemeral gateway host should be deployed, used for configuration and then destroyed. This will require that an external IP is available (or a new one can be allocated) when the deployment begins, but will be released when the deployment is complete. Ideally, an Ansible module would be developed to do this IP detection, but for the time being the variables `cluster_gw_fip_id` and `cluster_gw_fip_ip` will be used.
+
 ## Expected variables
 
 All playbooks must accept the following variables:

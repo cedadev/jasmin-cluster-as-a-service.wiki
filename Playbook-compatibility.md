@@ -104,7 +104,7 @@ Then this cluster would be created with the latest 1.12.x version of Kubernetes 
 
 ### Upgrade
 
-A subsequent upgrade job would then run the playbook with the following variables:
+A subsequent upgrade job would then run the playbook with the following variables (the immutable variables from above would be present but unchanged):
 
 ```yaml
 # Required variables
@@ -120,7 +120,7 @@ I.e. everything is the same except `cluster_version`. This would upgrade Kuberne
 
 ### Patch
 
-A subsequent patch job would run the playbook with these variables"
+A subsequent patch job would run the playbook with these variables (the immutable variables from above would be present but unchanged):
 
 ```yaml
 # Required variables
@@ -139,7 +139,7 @@ This should upgrade system packages, but would also upgrade to the latest 1.13.x
 
 ### Update configuration
 
-A subsequent configuration job might use the following variables:
+A subsequent configuration job might use the following variables (the immutable variables from above would be present but unchanged):
 
 ```yaml
 # Required variables
@@ -157,7 +157,7 @@ In this case, the Kubernetes version should not be updated, e.g. if it is 1.13.1
 
 ### Delete
 
-To delete the cluster, `cluster_state: absent` is given:
+To delete the cluster, `cluster_state: absent` is given (the immutable variables from above would be present but unchanged):
 
 ```yaml
 # Required variables

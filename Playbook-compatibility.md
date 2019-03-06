@@ -177,7 +177,7 @@ Basically, the decision on whether or not to upgrade system packages and cluster
 
 ![](https://user-images.githubusercontent.com/13452123/53740835-01061f00-3e8d-11e9-9b3c-b9e42588009e.png)
 
-Apart from that, the playbook should just make the current state of the cluster match the given variables, just like an Ansible playbook would normally do. The 5 different "modes" are just portal conventions.
+Apart from that, the playbook should just make the current state of the cluster match the given variables, just like an Ansible playbook would normally do. The 5 different "modes" are just portal conventions for what variables the user is allowed to modify.
 
 ## Metadata
 

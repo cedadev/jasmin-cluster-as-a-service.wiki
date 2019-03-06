@@ -78,6 +78,95 @@ This operation should be as non-disruptive as possible.
 
 If `cluster_state=absent`, delete the cluster.
 
+## Worked Example - Kubernetes
+
+This is a good example of how a project respecting SemVer will interact with the variables described above.
+
+### Create
+
+Suppose a cluster is created with the following variables:
+
+```yaml
+# Required variables
+cluster_name: kubernetes-test
+cluster_state: present
+cluster_network: <netname>   # Immutable
+cluster_keypair: <keyname>   # Immutable
+cluster_version: "1.12"
+
+# Cluster-specific configuration
+cluster_master_flavor: j3.medium   # Immutable
+cluster_worker_flavor: j3.medium   # Immutable
+cluster_num_workers: 3
+```
+
+Then this cluster would be created with the latest 1.12.x version of Kubernetes (even if 1.13.x was available). System packages should be patched to the latest version.
+
+### Upgrade
+
+A subsequent upgrade job would then run the playbook with the following variables:
+
+```yaml
+# Required variables
+cluster_name: kubernetes-test
+cluster_state: present
+cluster_network: <netname>   # Immutable
+cluster_keypair: <keyname>   # Immutable
+cluster_version: "1.13"
+
+# Cluster-specific configuration
+cluster_master_flavor: j3.medium   # Immutable
+cluster_worker_flavor: j3.medium   # Immutable
+cluster_num_workers: 3
+```
+
+I.e. everything is the same except `cluster_version`. This would upgrade Kubernetes to the latest 1.13.x release, and also patch system packages.
+
+### Patch
+
+A subsequent patch job would run the playbook with these variables"
+
+```yaml
+# Required variables
+cluster_name: kubernetes-test
+cluster_state: present
+cluster_network: <netname>   # Immutable
+cluster_keypair: <keyname>   # Immutable
+cluster_version: "1.13"
+cluster_upgrade_system_packages: true
+
+# Cluster-specific configuration
+cluster_master_flavor: j3.medium   # Immutable
+cluster_worker_flavor: j3.medium   # Immutable
+cluster_num_workers: 3
+```
+
+I.e. everything is the same except that `cluster_upgrade_system_packages: true` is given.
+
+This should upgrade system packages, but would also upgrade to the latest 1.13.x release (but no further, even if 1.14.x is available).
+
+### Update configuration
+
+A subsequent configuration job might use the following variables:
+
+```yaml
+# Required variables
+cluster_name: kubernetes-test
+cluster_state: present
+cluster_network: <netname>   # Immutable
+cluster_keypair: <keyname>   # Immutable
+cluster_version: "1.13"
+
+# Cluster-specific configuration
+cluster_master_flavor: j3.medium   # Immutable
+cluster_worker_flavor: j3.medium   # Immutable
+cluster_num_workers: 10
+```
+
+In particular, `cluster_version` will stay the same and `cluster_upgrade_system_packages` is not given so should default to `false`.
+
+In this case, the Kubernetes version should not be updated, e.g. if it is 1.13.1, it should not be upgraded to 1.13.2 even if it is available. The new nodes should have system packages upgraded, but the installed Kubernetes version should also be 1.13.1.
+
 ## Decision tree
 
 The following shows the decisions that a playbook should make with respect to `cluster_version` and `cluster_upgrade_system_packages`.

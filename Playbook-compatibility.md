@@ -90,13 +90,13 @@ Suppose a cluster is created with the following variables:
 # Required variables
 cluster_name: kubernetes-test
 cluster_state: present
-cluster_network: <netname>   # Immutable
-cluster_keypair: <keyname>   # Immutable
+cluster_network: <netname>   # Immutable, omitted from now on
+cluster_keypair: <keyname>   # Immutable, omitted from now on
 cluster_version: "1.12"
 
 # Cluster-specific configuration
-cluster_master_flavor: j3.medium   # Immutable
-cluster_worker_flavor: j3.medium   # Immutable
+cluster_master_flavor: j3.medium   # Immutable, omitted from now on
+cluster_worker_flavor: j3.medium   # Immutable, omitted from now on
 cluster_num_workers: 3
 ```
 
@@ -110,13 +110,9 @@ A subsequent upgrade job would then run the playbook with the following variable
 # Required variables
 cluster_name: kubernetes-test
 cluster_state: present
-cluster_network: <netname>   # Immutable
-cluster_keypair: <keyname>   # Immutable
 cluster_version: "1.13"
 
 # Cluster-specific configuration
-cluster_master_flavor: j3.medium   # Immutable
-cluster_worker_flavor: j3.medium   # Immutable
 cluster_num_workers: 3
 ```
 
@@ -130,14 +126,10 @@ A subsequent patch job would run the playbook with these variables"
 # Required variables
 cluster_name: kubernetes-test
 cluster_state: present
-cluster_network: <netname>   # Immutable
-cluster_keypair: <keyname>   # Immutable
 cluster_version: "1.13"
 cluster_upgrade_system_packages: true
 
 # Cluster-specific configuration
-cluster_master_flavor: j3.medium   # Immutable
-cluster_worker_flavor: j3.medium   # Immutable
 cluster_num_workers: 3
 ```
 
@@ -153,19 +145,29 @@ A subsequent configuration job might use the following variables:
 # Required variables
 cluster_name: kubernetes-test
 cluster_state: present
-cluster_network: <netname>   # Immutable
-cluster_keypair: <keyname>   # Immutable
 cluster_version: "1.13"
 
 # Cluster-specific configuration
-cluster_master_flavor: j3.medium   # Immutable
-cluster_worker_flavor: j3.medium   # Immutable
 cluster_num_workers: 10
 ```
 
 In particular, `cluster_version` will stay the same and `cluster_upgrade_system_packages` is not given so should default to `false`.
 
 In this case, the Kubernetes version should not be updated, e.g. if it is 1.13.1, it should not be upgraded to 1.13.2 even if it is available. The new nodes should have system packages upgraded, but the installed Kubernetes version should also be 1.13.1.
+
+### Delete
+
+To delete the cluster, `cluster_state: absent` is given:
+
+```yaml
+# Required variables
+cluster_name: kubernetes-test
+cluster_state: absent
+cluster_version: "1.13"
+
+# Cluster-specific configuration
+cluster_num_workers: 10
+```
 
 ## Decision tree
 

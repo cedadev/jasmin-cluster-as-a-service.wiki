@@ -169,11 +169,15 @@ cluster_version: "1.13"
 cluster_num_workers: 10
 ```
 
-## Decision tree
+## Playbook implementation
 
-The following shows the decisions that a playbook should make with respect to `cluster_version` and `cluster_upgrade_system_packages`.
+In reality, the playbook implementation for this is not that complicated.
+
+Basically, the decision on whether or not to upgrade system packages and cluster software should follow this flow chart:
 
 ![](https://user-images.githubusercontent.com/13452123/53740835-01061f00-3e8d-11e9-9b3c-b9e42588009e.png)
+
+Apart from that, the playbook should just make the current state of the cluster match the given variables, just like an Ansible playbook would normally do. The 5 different "modes" are just portal conventions.
 
 ## Metadata
 

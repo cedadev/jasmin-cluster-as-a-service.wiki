@@ -15,6 +15,6 @@ All interactions between the JASMIN Cloud Portal and AWX will use a single AWX O
 
 Authentication to the OpenStack API for Ansible modules is achieved using a custom credential type that stores an OpenStack token. An instance of this credential will be created for each job initiated by the portal using a project-scoped token for the currently logged in user.
 
-Each project for which Cluster-as-a-Service is enabled will have an associated team in the CaaS Organisation. Each team will be granted the Execute role for each job template that they are allowed to use.
+Each project for which Cluster-as-a-Service is enabled will have an associated team in the CaaS Organisation. Each team will be granted the Execute role for each job template that they are allowed to use. Although the service account used by the portal can see everything, the portal will use these team permissions to restrict what a user can see.
 
 Inventory names must be unique within an Organisation, so to avoid conflicts between projects they will be prefixed with the name of the project. The portal will add and remove the prefixes as needed so they are not exposed to the user.

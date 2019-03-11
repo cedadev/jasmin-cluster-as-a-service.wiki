@@ -8,40 +8,13 @@ There will be an Inventory per cluster. The Inventory will contain a dummy varia
 
 ## Authentication and authorisation
 
-In production, AWX will authenticate users using JASMIN's LDAP directory. Membership of any organisations/teams corresponding to OpenStack projects will be controlled by LDAP groups.
+All interactions between the JASMIN Cloud Portal and AWX will use a single AWX Organisation and a single service account. Options for individual sign-on were considered, but had limitations:
 
-In development, users can be manually created with the same username and password as OpenStack for testing. Similarly, membership of any organisations/teams can be done manually.
+  * Organisation-per-project is not designed for situations where there are several homogeneous organisations, because job template names must be globally unique.
+  * Team-per-project necessitates the use of an admin account anyway, as the Inventory Admin role, required for creating inventories, must be granted on the organisation level.
 
-The JASMIN Cloud Portal will create an AWX session using the user's username and password when they sign in.
+Authentication to the OpenStack API for Ansible modules is achieved using a custom credential type that stores an OpenStack token. An instance of this credential will be created for each job initiated by the portal using a project-scoped token for the currently logged in user.
 
-Authentication to the OpenStack API for Ansible modules will be achieved by creating/updating a *user-scoped* OpenStack credential for each OpenStack project that the user belongs to at sign-in time. These credentials will contain the username and (encrypted) password of the user, which is known in plain-text at sign-in. The appropriate credential will be used when a job is triggered to create, update or delete a cluster.
+Each project for which Cluster-as-a-Service is enabled will have an associated team in the CaaS Organisation. Each team will be granted the Execute role for each job template that they are allowed to use.
 
-For separation of projects, there are two possible levels of separation in AWX - Organisations and Teams. Both are capable of providing per-project isolation - even if a user logged directly into AWX they could only see the resources that belong to their tenancy.
-
-## Option 1 - Organisation per project
-
-Pros:
-
-  * All operations can be performed by the authenticated user.
-    * Users can be granted the Inventory Admin role without exposing the inventories of other projects.
-    * Removes the need for the JASMIN Cloud Portal to have a special service account.
-
-Cons:
-
-  * Projects and Job Templates cannot be shared between Organisations, so a copy of the relevant resources must be maintained for each Organisation.
-    * Counter: Updates to Organisations, Projects and Job Templates should be scripted using Ansible anyway.
-
-## Option 2 - Single CaaS Organisation, Team per project
-
-Pros:
-
-  * Can maintain a single set of Projects and Templates for all Teams. Execute access can be granted on a per-Team basis.
-  * Could use the same AWX instance for other things if desired (probably not desirable anyway...).
-
-Cons:
-
-  * Inventory names must be unique within an Organisation, so to avoid conflicts we must prefix Inventory names with the project name.
-    * Counter: Users do not get direct access to AWX - the JASMIN Cloud Portal can deal with adding/removing prefixes.
-  * Inventories can only be added by users with the "Inventory Admin" role, which is an Organisation-level thing.
-    * Inventory admins can see and modify **all the Inventories in the Organisation**.
-    * Counter: Users do not get direct access to AWX - the JASMIN Cloud Portal could have an Inventory Admin account that it uses for creating inventories.
+Inventory names must be unique within an Organisation, so to avoid conflicts between projects they will be prefixed with the name of the project. The portal will add and remove the prefixes as needed so they are not exposed to the user.
